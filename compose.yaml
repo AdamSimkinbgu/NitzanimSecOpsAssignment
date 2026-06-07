@@ -1,0 +1,17 @@
+services:
+    writer:
+      build: ./writer                                                                                                    
+      ports:
+        - "5173:5000"
+      volumes:
+        - student_data:/data/students
+
+    reader:
+      build: ./reader                                                                                                    
+      ports:
+        - "5174:5000"
+      volumes:
+        - student_data:/data/students:ro
+
+volumes:
+  student_data:
